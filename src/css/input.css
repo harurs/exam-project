@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0e6dbf;
+  --color-accent: #c6c6c6;
+  --color-bg: #e9edef;
+  --color-surface: #fefffe;
+  --color-text: #1d2125;
+  --color-danger: #ca3120;
+
+  --font-main: "Montserrat", sans-serif;
+}
