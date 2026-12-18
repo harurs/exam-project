@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Книги — Библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./css/input.css" />
+  <script type="module" src="./js/books.js"></script>
+</head>
+
+<body class="min-h-screen bg-bg font-main text-text px-4 py-8">
+  <main class="max-w-5xl mx-auto flex flex-col gap-6">
+    <header class="flex items-center justify-between gap-4 p-6 bg-surface border border-accent rounded-lg">
+      <h1 class="text-2xl font-bold">Книги</h1>
+      <button
+        class="h-10 px-4 text-sm font-semibold border border-accent rounded-lg cursor-pointer hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        type="button" id="logout-btn">
+        Выйти
+      </button>
+    </header>
+
+    <section class="p-6 bg-surface border border-accent rounded-lg">
+      <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end" id="book-form">
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold" for="title">Название</label>
+          <input class="w-full h-11 px-3 bg-surface border border-accent rounded-lg
+                       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+                       user-invalid:border-danger" type="text" id="title" name="title" placeholder="Название книги"
+            required />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold" for="author">Автор</label>
+          <input class="w-full h-11 px-3 bg-surface border border-accent rounded-lg
+                       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+                       user-invalid:border-danger" type="text" id="author" name="author" placeholder="Автор"
+            required />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold" for="year">Год издания</label>
+          <input class="w-full h-11 px-3 bg-surface border border-accent rounded-lg
+                       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+                       user-invalid:border-danger" type="number" id="year" name="year" placeholder="2024" min="1000"
+            max="2100" required />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold" for="genre">Жанр</label>
+          <input class="w-full h-11 px-3 bg-surface border border-accent rounded-lg
+                       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+                       user-invalid:border-danger" type="text" id="genre" name="genre" placeholder="Жанр" required />
+        </div>
+
+        <button
+          class="w-full h-11 px-4 text-sm font-semibold uppercase text-surface bg-primary rounded-lg cursor-pointer hover:brightness-90 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          type="submit">
+          Добавить
+        </button>
+      </form>
+
+      <p class="hidden mt-4 px-3 py-2 text-sm font-semibold text-danger bg-danger/10 border border-danger rounded-lg"
+        id="books-message" role="alert"></p>
+    </section>
+
+    <section class="bg-surface border border-accent rounded-lg overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-accent text-sm font-semibold bg-bg/60">
+            <th class="py-3 px-4">Название</th>
+            <th class="py-3 px-4">Автор</th>
+            <th class="py-3 px-4">Год издания</th>
+            <th class="py-3 px-4">Жанр</th>
+            <th class="py-3 px-4 text-right">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="books-tbody" class="divide-y divide-accent text-sm"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+
+</html>
